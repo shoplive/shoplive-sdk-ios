@@ -25,8 +25,8 @@ MODULES=(ShopliveCore ShoplivePlayerSDK ShopliveStreamerSDK ShopLiveWebRTCHelper
 MANIFEST_KEYS=(checksumCore checksumPlayer checksumStreamer checksumRTCHelper checksumWebRTC)
 
 # static 라이브러리 벌. 3.0.6 이하의 소스는 만들지 않으므로, zip 이 하나도 없으면 manifest 의 값을 비운다.
-STATIC_MODULES=(ShopliveCore-static ShoplivePlayerSDK-static ShopliveStreamerSDK-static ShopLiveWebRTCHelperSDK-static)
-STATIC_KEYS=(checksumCoreStatic checksumPlayerStatic checksumStreamerStatic checksumRTCHelperStatic)
+STATIC_MODULES=(ShopliveCore-static ShoplivePlayerSDK-static ShopliveStreamerSDK-static ShopLiveWebRTCHelperSDK-static WebRTC-static)
+STATIC_KEYS=(checksumCoreStatic checksumPlayerStatic checksumStreamerStatic checksumRTCHelperStatic checksumWebRTCStatic)
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFEST="$REPO_ROOT/Package.swift"
