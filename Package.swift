@@ -81,8 +81,7 @@ let package = Package(
             url: "\(releaseBase)/ShopLiveWebRTCHelperSDK.xcframework.zip",
             checksum: checksumRTCHelper
         ),
-        // Google WebRTC. A ~34MB dynamic framework, so it cannot be folded into the modules
-        // that use it.
+        // Google WebRTC as a static library. The app links only the code it uses.
         .binaryTarget(
             name: "WebRTC",
             url: "\(releaseBase)/WebRTC.xcframework.zip",
