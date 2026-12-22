@@ -9,12 +9,12 @@ import PackageDescription
 // The six values below are rewritten by scripts/release.sh. Do not edit them by hand.
 // Before the first release the checksums are empty, so resolution failing is expected.
 
-let sdkVersion        = "3.0.6"
-let checksumCore      = "becc7ee93ab42d2ef03639aa1de5678d2c68120d9a094429204d9332ae4a43f3"
-let checksumPlayer    = "dfa148169d902defda224a4185a3fa0e24fa7619d4d57f02288fe85d9f77b418"
-let checksumStreamer  = "c31082aafec6dbcf65496f1e8d1c015c9b195a70f3573b9eb503f65fa278fbd2"
-let checksumRTCHelper = "cada5a6cfd4f7577741b45819093f5d8114a9e9f535477478d710ab65f7f37e3"
-let checksumWebRTC    = "e70b180ae4413cc63d497cb78395af3c50320e6b075ab820eff581af6523ee42"
+let sdkVersion        = "3.0.6-static"
+let checksumCore      = "eeeba896d64d4bb050458004069b0199700c6e0533085afb6dde5c06ef98327f"
+let checksumPlayer    = "6d88198fb2ebb97a139a56ad32cd59a812ea064de9dcd8d726c2d2ee7c5a40ed"
+let checksumStreamer  = "4fa1ef090e1a3951b1d44ec96df07c2fdc0d9aebe4a36f3b2925bf639fe08b7e"
+let checksumRTCHelper = "39ffd493660eb6580a896039c6a80999d6f28b11879990ac4222c18d57c81e2e"
+let checksumWebRTC    = "d37721b0501c02b6f7b06d2bd61dbe7c6f1ce825e5bffc5124ac6b663d9d3ad7"
 
 // MARK: -
 
