@@ -40,6 +40,14 @@ jobs:
               fail=1
             fi
           done
+          # static 벌은 없는 버전이 있다 — 비어 있거나 checksum 이어야 한다.
+          for key in checksumCoreStatic checksumPlayerStatic checksumStreamerStatic checksumRTCHelperStatic; do
+            value=$(sed -nE "s/^let $key[[:space:]]*= \"(.*)\"\$/\1/p" Package.swift)
+            if [ -n "$value" ] && ! [[ "$value" =~ ^[0-9a-f]{64}$ ]]; then
+              echo "::error::$key is not a 64-char hex checksum: '$value'"
+              fail=1
+            fi
+          done
           exit $fail
 
       - name: Check tag matches sdkVersion
@@ -60,7 +68,11 @@ jobs:
           assets=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name')
           echo "$assets"
           fail=0
-          for module in ShopliveCore ShoplivePlayerSDK ShopliveStreamerSDK ShopLiveWebRTCHelperSDK WebRTC; do
+          modules="ShopliveCore ShoplivePlayerSDK ShopliveStreamerSDK ShopLiveWebRTCHelperSDK WebRTC"
+          if grep -qE '^let checksumPlayerStatic[[:space:]]*= "[0-9a-f]{64}"' Package.swift; then
+            modules="$modules ShopliveCore-static ShoplivePlayerSDK-static ShopliveStreamerSDK-static ShopLiveWebRTCHelperSDK-static"
+          fi
+          for module in $modules; do
             grep -qx "$module.xcframework.zip" <<< "$assets" \
               || { echo "::error::release is missing $module.xcframework.zip"; fail=1; }
           done

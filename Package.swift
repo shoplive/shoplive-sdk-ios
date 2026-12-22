@@ -16,11 +16,17 @@ let checksumStreamer  = "8c1692b6a2c1dd7940c33e325e689b3c9f05d9945d7c690a95b8cd8
 let checksumRTCHelper = "d9d0666dbf9a996366ee372a2b49d6eab5f85eedec64a1384eb4c2556276b64e"
 let checksumWebRTC    = "4e37cfe327366c568db387e6e212f8c21bf75d53a5a6f4add2afd8aea69f3688"
 
+// static 라이브러리 벌. 빈 값이면 이 버전에는 static 이 없고 product 도 만들지 않는다.
+let checksumCoreStatic      = ""
+let checksumPlayerStatic    = ""
+let checksumStreamerStatic  = ""
+let checksumRTCHelperStatic = ""
+
 // MARK: -
 
 let releaseBase = "https://github.com/shoplive/shoplive-sdk-ios/releases/download/\(sdkVersion)"
 
-let package = Package(
+var package = Package(
     name: "ShopliveSDK",
     platforms: [
         // The whole streaming path is already on 15, so iOS 15 is the floor.
@@ -90,3 +96,38 @@ let package = Package(
         )
     ]
 )
+
+// MARK: - Static libraries
+
+// 같은 모듈을 static 라이브러리로 빌드한 것이라 `import` 는 같다. 앱에는 dynamic 과 static 중 하나만 넣는다.
+// WebRTC 는 dynamic 하나를 같이 쓴다.
+if !checksumPlayerStatic.isEmpty {
+    package.products += [
+        .library(
+            name: "ShoplivePlayerSDK-static",
+            targets: [
+                "ShoplivePlayerSDK-static",
+                "ShopliveCore-static",
+                "ShopLiveWebRTCHelperSDK-static",
+                "WebRTC"
+            ]
+        ),
+        .library(
+            name: "ShopliveStreamerSDK-static",
+            targets: [
+                "ShopliveStreamerSDK-static",
+                "ShopliveCore-static",
+                "ShopLiveWebRTCHelperSDK-static",
+                "WebRTC"
+            ]
+        )
+    ]
+    package.targets += [
+        ("ShoplivePlayerSDK-static", checksumPlayerStatic),
+        ("ShopliveStreamerSDK-static", checksumStreamerStatic),
+        ("ShopliveCore-static", checksumCoreStatic),
+        ("ShopLiveWebRTCHelperSDK-static", checksumRTCHelperStatic)
+    ].map { name, checksum in
+        .binaryTarget(name: name, url: "\(releaseBase)/\(name).xcframework.zip", checksum: checksum)
+    }
+}

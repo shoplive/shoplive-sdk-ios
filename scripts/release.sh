@@ -24,6 +24,10 @@ set -euo pipefail
 MODULES=(ShopliveCore ShoplivePlayerSDK ShopliveStreamerSDK ShopLiveWebRTCHelperSDK WebRTC)
 MANIFEST_KEYS=(checksumCore checksumPlayer checksumStreamer checksumRTCHelper checksumWebRTC)
 
+# static 라이브러리 벌. 3.0.6 이하의 소스는 만들지 않으므로, zip 이 하나도 없으면 manifest 의 값을 비운다.
+STATIC_MODULES=(ShopliveCore-static ShoplivePlayerSDK-static ShopliveStreamerSDK-static ShopLiveWebRTCHelperSDK-static)
+STATIC_KEYS=(checksumCoreStatic checksumPlayerStatic checksumStreamerStatic checksumRTCHelperStatic)
+
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFEST="$REPO_ROOT/Package.swift"
 
@@ -75,6 +79,13 @@ fi
 
 # ---- Validate zips and compute checksums -------------------------------------
 
+HAS_STATIC=0
+if compgen -G "$ZIPS_DIR/*-static.xcframework.zip" >/dev/null; then
+  HAS_STATIC=1
+  MODULES+=("${STATIC_MODULES[@]}")
+  MANIFEST_KEYS+=("${STATIC_KEYS[@]}")
+fi
+
 declare -a CHECKSUMS
 declare -a ZIPS
 
@@ -94,7 +105,7 @@ for i in "${!MODULES[@]}"; do
 
   ZIPS[$i]="$zip"
   CHECKSUMS[$i]="$(swift package compute-checksum "$zip")"
-  printf '  %-24s %s\n' "$module" "${CHECKSUMS[$i]}"
+  printf '  %-30s %s\n' "$module" "${CHECKSUMS[$i]}"
 done
 
 # ---- Rewrite Package.swift ---------------------------------------------------
@@ -110,6 +121,10 @@ set_manifest_value sdkVersion "$VERSION"
 for i in "${!MODULES[@]}"; do
   set_manifest_value "${MANIFEST_KEYS[$i]}" "${CHECKSUMS[$i]}"
 done
+
+if [ "$HAS_STATIC" -eq 0 ]; then
+  for key in "${STATIC_KEYS[@]}"; do set_manifest_value "$key" ""; done
+fi
 
 swift package dump-package >/dev/null || die "Package.swift failed to parse — check the rewrite"
 echo "Package.swift updated ($TAG)"
