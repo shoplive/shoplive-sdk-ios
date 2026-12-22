@@ -10,11 +10,11 @@ import PackageDescription
 // Before the first release the checksums are empty, so resolution failing is expected.
 
 let sdkVersion        = "3.0.6-static"
-let checksumCore      = "eeeba896d64d4bb050458004069b0199700c6e0533085afb6dde5c06ef98327f"
-let checksumPlayer    = "6d88198fb2ebb97a139a56ad32cd59a812ea064de9dcd8d726c2d2ee7c5a40ed"
-let checksumStreamer  = "4fa1ef090e1a3951b1d44ec96df07c2fdc0d9aebe4a36f3b2925bf639fe08b7e"
-let checksumRTCHelper = "39ffd493660eb6580a896039c6a80999d6f28b11879990ac4222c18d57c81e2e"
-let checksumWebRTC    = "d37721b0501c02b6f7b06d2bd61dbe7c6f1ce825e5bffc5124ac6b663d9d3ad7"
+let checksumCore      = "94f92250a7b7f064c974acb7e9df219c6ae2f41b786d573988175ae4ff80639b"
+let checksumPlayer    = "ff6d4c8272c861cc6bfade4ebf6ad659f7d239de571d0042311f9242c109aed0"
+let checksumStreamer  = "4d802d5133e2d7ec9b62284c039e9d36cdff46337089a652c764181332bba195"
+let checksumRTCHelper = "f0d21450a57980e201aeeef5829ac2514b2bf9582acf97249f299943ea5d2cf9"
+let checksumWebRTC    = "2f138302080fe09a0231a4abb6eaca7734a8152e37ac4c364a8a340e1c78e5ec"
 
 // MARK: -
 
