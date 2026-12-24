@@ -20,10 +20,10 @@ import PackageDescription
 // 아래 네 값은 scripts/release.sh 가 덮어쓴다. 손으로 고치지 않는다.
 // 첫 릴리즈 전에는 checksum 이 비어 있으므로 해석이 실패하는 것이 정상이다.
 
-let sdkVersion     = "1.9.2"
-let checksumPlayer = "592d741b53ba08cbe7523bee2b251478d3024d827840ccca3e1fd19b2bdf5918"
-let checksumCommon = "44f237cc4cfea80eba8b2dfa818ad235f30969bff0f1d10a0cbbc94c3b3ce0d8"
-let checksumAPI    = "740b906f787a7bc2636cdaa7ae8d3a20e98de8809a07396cee1cdb8854b8c395"
+let sdkVersion     = "1.9.4"
+let checksumPlayer = "5eadb751b6dfa3a31a3f96573149839475f4cd62ed5b4a75ef70dda042925857"
+let checksumCommon = "b72676d5af034f8d7f28a4a7614cca429d102d871b0ab0b41d538ffb0f48b0f9"
+let checksumAPI    = "1eab991db34c79f09ffa35cd8a8e7a3d1e339ca9d4f53c09bd6ef858cf7c7f4a"
 
 // MARK: -
 
