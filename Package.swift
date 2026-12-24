@@ -21,6 +21,7 @@ let checksumCoreStatic      = ""
 let checksumPlayerStatic    = ""
 let checksumStreamerStatic  = ""
 let checksumRTCHelperStatic = ""
+let checksumWebRTCStatic    = ""
 
 // MARK: -
 
@@ -100,7 +101,7 @@ var package = Package(
 // MARK: - Static libraries
 
 // 같은 모듈을 static 라이브러리로 빌드한 것이라 `import` 는 같다. 앱에는 dynamic 과 static 중 하나만 넣는다.
-// WebRTC 는 dynamic 하나를 같이 쓴다.
+// static product 는 WebRTC 도 static 이다.
 if !checksumPlayerStatic.isEmpty {
     package.products += [
         .library(
@@ -109,7 +110,7 @@ if !checksumPlayerStatic.isEmpty {
                 "ShoplivePlayerSDK-static",
                 "ShopliveCore-static",
                 "ShopLiveWebRTCHelperSDK-static",
-                "WebRTC"
+                "WebRTC-static"
             ]
         ),
         .library(
@@ -118,7 +119,7 @@ if !checksumPlayerStatic.isEmpty {
                 "ShopliveStreamerSDK-static",
                 "ShopliveCore-static",
                 "ShopLiveWebRTCHelperSDK-static",
-                "WebRTC"
+                "WebRTC-static"
             ]
         )
     ]
@@ -126,7 +127,8 @@ if !checksumPlayerStatic.isEmpty {
         ("ShoplivePlayerSDK-static", checksumPlayerStatic),
         ("ShopliveStreamerSDK-static", checksumStreamerStatic),
         ("ShopliveCore-static", checksumCoreStatic),
-        ("ShopLiveWebRTCHelperSDK-static", checksumRTCHelperStatic)
+        ("ShopLiveWebRTCHelperSDK-static", checksumRTCHelperStatic),
+        ("WebRTC-static", checksumWebRTCStatic)
     ].map { name, checksum in
         .binaryTarget(name: name, url: "\(releaseBase)/\(name).xcframework.zip", checksum: checksum)
     }
