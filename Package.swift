@@ -9,18 +9,24 @@ import PackageDescription
 // The six values below are rewritten by scripts/release.sh. Do not edit them by hand.
 // Before the first release the checksums are empty, so resolution failing is expected.
 
-let sdkVersion        = "3.0.5"
-let checksumCore      = "acf9e29efd58daf85d8d0ebbc4f4be3cd30f732874dc7c9c78870ddb88c27d24"
-let checksumPlayer    = "3c58e4a88ac53f8b52232fe5e032e94f3384675f681743d513479a1d1627c9e8"
-let checksumStreamer  = "8bd19a85338f36ded6af03e53b282160a9f87c6a6a1dca82de8bd6ee5707068c"
-let checksumRTCHelper = "e5d64f511edc10ee0ddb07f5e74dc7dcd606de0eb999010405bb55395b3388f8"
-let checksumWebRTC    = "404db28c04852434a0736e44cd5c22c49e6a99ec6ca3f0d66a4b0da0626bb601"
+let sdkVersion        = "3.0.6"
+let checksumCore      = "becc7ee93ab42d2ef03639aa1de5678d2c68120d9a094429204d9332ae4a43f3"
+let checksumPlayer    = "dfa148169d902defda224a4185a3fa0e24fa7619d4d57f02288fe85d9f77b418"
+let checksumStreamer  = "c31082aafec6dbcf65496f1e8d1c015c9b195a70f3573b9eb503f65fa278fbd2"
+let checksumRTCHelper = "cada5a6cfd4f7577741b45819093f5d8114a9e9f535477478d710ab65f7f37e3"
+let checksumWebRTC    = "e70b180ae4413cc63d497cb78395af3c50320e6b075ab820eff581af6523ee42"
+
+// static 라이브러리 벌. 빈 값이면 이 버전에는 static 이 없고 product 도 만들지 않는다.
+let checksumCoreStatic      = ""
+let checksumPlayerStatic    = ""
+let checksumStreamerStatic  = ""
+let checksumRTCHelperStatic = ""
 
 // MARK: -
 
 let releaseBase = "https://github.com/shoplive/shoplive-sdk-ios/releases/download/\(sdkVersion)"
 
-let package = Package(
+var package = Package(
     name: "ShopliveSDK",
     platforms: [
         // The whole streaming path is already on 15, so iOS 15 is the floor.
@@ -90,3 +96,38 @@ let package = Package(
         )
     ]
 )
+
+// MARK: - Static libraries
+
+// 같은 모듈을 static 라이브러리로 빌드한 것이라 `import` 는 같다. 앱에는 dynamic 과 static 중 하나만 넣는다.
+// WebRTC 는 dynamic 하나를 같이 쓴다.
+if !checksumPlayerStatic.isEmpty {
+    package.products += [
+        .library(
+            name: "ShoplivePlayerSDK-static",
+            targets: [
+                "ShoplivePlayerSDK-static",
+                "ShopliveCore-static",
+                "ShopLiveWebRTCHelperSDK-static",
+                "WebRTC"
+            ]
+        ),
+        .library(
+            name: "ShopliveStreamerSDK-static",
+            targets: [
+                "ShopliveStreamerSDK-static",
+                "ShopliveCore-static",
+                "ShopLiveWebRTCHelperSDK-static",
+                "WebRTC"
+            ]
+        )
+    ]
+    package.targets += [
+        ("ShoplivePlayerSDK-static", checksumPlayerStatic),
+        ("ShopliveStreamerSDK-static", checksumStreamerStatic),
+        ("ShopliveCore-static", checksumCoreStatic),
+        ("ShopLiveWebRTCHelperSDK-static", checksumRTCHelperStatic)
+    ].map { name, checksum in
+        .binaryTarget(name: name, url: "\(releaseBase)/\(name).xcframework.zip", checksum: checksum)
+    }
+}
